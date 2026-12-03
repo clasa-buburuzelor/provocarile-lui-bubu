@@ -1,4 +1,4 @@
-/* Citește cu Bubu — the teacher's screen: the list of tickets, the theme and the options.
+/* Provocările lui Bubu — the teacher's screen: the list of tickets, the theme and the options.
    Everything on the tickets is written by the teacher. It is kept in localStorage,
    so it is there next time; "Copiază linkul" puts it in the address (#…),
    to open it on another computer. */
@@ -11,7 +11,8 @@
   const msg = $('setupMsg');
   const hud = $('hud');
   const labelInput = $('label');
-  const KEY = 'citeste-cu-bubu:settings';
+  const KEY = 'provocarile-lui-bubu:settings';
+  const OLD_KEY = 'citeste-cu-bubu:settings';   // the game's first name: a list saved then is still found
 
   const state = { theme: Themes.list[0].id, font: 'print', letterCase: 'asis' };
 
@@ -122,7 +123,7 @@
   }
   if (!loaded) {
     try {
-      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      const s = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY) || 'null');
       if (s) apply(s);
     } catch (e) { /* nothing saved */ }
   }

@@ -1,4 +1,4 @@
-# Citește cu Bubu
+# Provocările lui Bubu
 
 Joc pentru clasele pregătitoare – a IV-a, făcut pentru calculator, tabla inteligentă și videoproiector. Bubu scoate bilețele dintr-un recipient, iar pe fiecare bilețel este ce a scris învățătoarea: un cuvânt sau o propoziție de citit, un exercițiu de matematică, o întrebare din lecția zilei, o provocare. **Jocul nu vine cu niciun conținut**: totul se scrie înainte de joc.
 

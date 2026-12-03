@@ -1,4 +1,4 @@
-/* Citește cu Bubu — the game.
+/* Provocările lui Bubu — the game.
    Stage of 1600×900 (scaled to the screen). The children press the big button:
    Bubu hops to the container (bowl, sack, boot… see js/themes/), dives in,
    searches among the tickets, jumps out with one, the ticket flies to the middle
@@ -199,8 +199,10 @@ const Game = (() => {
     const word = g.dataset.text || '';
     const colors = theme.garland.colors;
     const n = word.length;
+    const step = 1460 / Math.max(1, n - 1);
+    g.style.setProperty('--fw', Math.min(84, step * 1.06).toFixed(1) + 'px');   // longer names, smaller flags
     [...word].forEach((ch, i) => {
-      const x = 100 + (i * 1400) / Math.max(1, n - 1);
+      const x = 70 + i * step;
       const slope = (curve(x + 1) - curve(x - 1)) / 2;
       const f = document.createElement('div');
       f.className = 'flag' + (ch === ' ' ? ' dot' : '');

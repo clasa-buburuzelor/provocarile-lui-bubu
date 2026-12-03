@@ -1,4 +1,4 @@
-/* Citește cu Bubu — theme "Sacul lui Moș Crăciun": sacul roșu al lui Moș Crăciun, seara, într-o cameră de sărbătoare.
+/* Provocările lui Bubu — theme "Sacul lui Moș Crăciun": sacul roșu al lui Moș Crăciun, seara, într-o cameră de sărbătoare.
    The drawings of the container are 560×460 and stand on the stage at (540, 270);
    every other position is in stage pixels (the stage is 1600×900, the table top is at y 700).
    Its look (wall, window, shelf, table) is in css/themes/sack.css. */

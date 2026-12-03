@@ -1,4 +1,4 @@
-/* Citește cu Bubu — confetti and sparkles, drawn on the full-screen canvas #fx.
+/* Provocările lui Bubu — confetti and sparkles, drawn on the full-screen canvas #fx.
    Positions are in screen pixels; the loop runs only while something is moving. */
 
 const FX = (() => {

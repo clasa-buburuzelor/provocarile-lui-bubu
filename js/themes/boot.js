@@ -1,4 +1,4 @@
-/* Citește cu Bubu — theme "Cizmulița lui Moș Nicolae": cizmulița roșie cu blăniță albă, în noaptea de Moș Nicolae.
+/* Provocările lui Bubu — theme "Cizmulița lui Moș Nicolae": cizmulița roșie cu blăniță albă, în noaptea de Moș Nicolae.
    The drawings of the container are 560×460 and stand on the stage at (540, 270);
    every other position is in stage pixels (the stage is 1600×900, the table top is at y 700).
    Its look (wall, window, shelf, table) is in css/themes/boot.css. */

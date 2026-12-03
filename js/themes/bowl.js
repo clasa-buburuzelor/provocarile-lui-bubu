@@ -1,4 +1,4 @@
-/* Citește cu Bubu — theme "Bolul": bolul de sticlă cu bilețele, într-o clasă luminoasă, ziua.
+/* Provocările lui Bubu — theme "Bolul": bolul de sticlă cu bilețele, într-o clasă luminoasă, ziua.
    The drawings of the container are 560×460 and stand on the stage at (540, 270);
    every other position is in stage pixels (the stage is 1600×900, the table top is at y 700).
    Its look (wall, window, shelf, table) is in css/themes/bowl.css. */

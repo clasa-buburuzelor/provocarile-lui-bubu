@@ -1,4 +1,4 @@
-/* Citește cu Bubu — sounds.
+/* Provocările lui Bubu — sounds.
    Every sound is made on the spot with the Web Audio API (no sound files):
    the paper is filtered noise cut into many tiny crackles, the bowl is a few
    ringing sine waves, the music is short notes on soft oscillators.
@@ -8,7 +8,7 @@ const Sound = (() => {
   let ctx = null;
   let master = null;
   let noise = null;
-  let muted = localStorage.getItem('citeste-cu-bubu:muted') === '1';
+  let muted = localStorage.getItem('provocarile-lui-bubu:muted') === '1';
   let kind = 'glass';   // what the container sounds like: 'glass', 'fabric' or 'bells' (from the theme)
 
   function init() {
@@ -135,7 +135,7 @@ const Sound = (() => {
     get muted() { return muted; },
     setMuted(m) {
       muted = m;
-      localStorage.setItem('citeste-cu-bubu:muted', m ? '1' : '0');
+      localStorage.setItem('provocarile-lui-bubu:muted', m ? '1' : '0');
       if (master) master.gain.setTargetAtTime(m ? 0 : 0.9, ctx.currentTime, 0.05);
     },
 

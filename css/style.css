@@ -1,4 +1,4 @@
-/* Citește cu Bubu
+/* Provocările lui Bubu
    The game lives on a 1600×900 stage (#stage), scaled to the screen by js/game.js.
    The wall and the table are outside the stage, so they reach every edge of any screen.
    All the sizes inside the stage are in stage pixels. */
@@ -87,9 +87,9 @@ button:focus-visible { outline: 5px solid #4aa3df; outline-offset: 4px; }
 .garland svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .flag {
   position: absolute;
-  width: 84px;
-  height: 100px;
-  margin-left: -42px;
+  width: var(--fw, 84px);
+  height: calc(var(--fw, 84px) * 1.19);
+  margin-left: calc(var(--fw, 84px) / -2);
   transform-origin: 50% 0;
   animation: swing 3.2s ease-in-out infinite alternate;
 }
@@ -105,16 +105,16 @@ button:focus-visible { outline: 5px solid #4aa3df; outline-offset: 4px; }
   position: relative;
   display: block;
   text-align: center;
-  font: 800 44px/1 var(--ui);
+  font: 800 calc(var(--fw, 84px) * .52)/1 var(--ui);
   color: #fff;
-  padding-top: 6px;
+  padding-top: calc(var(--fw, 84px) * .07);
   text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
 }
 .flag.dot::after {
   content: '';
   position: absolute;
-  left: 30px; top: 18px;
-  width: 24px; height: 24px;
+  left: 36%; top: 18%;
+  width: 28%; height: 24%;
   border-radius: 50%;
   background: #fff;
   opacity: .8;

@@ -1,4 +1,4 @@
-/* Citește cu Bubu — the list of themes.
+/* Provocările lui Bubu — the list of themes.
    Every theme is one file in js/themes/ (drawings, positions, sounds) plus one in
    css/themes/ (wall, window, shelf, table). To add a theme: copy one of them,
    change it, and add the two files to index.html. The teacher screen shows the
