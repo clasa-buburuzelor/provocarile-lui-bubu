@@ -9,6 +9,7 @@ const Sound = (() => {
   let master = null;
   let noise = null;
   let muted = localStorage.getItem('citeste-cu-bubu:muted') === '1';
+  let kind = 'glass';   // what the container sounds like: 'glass', 'fabric' or 'bells' (from the theme)
 
   function init() {
     if (ctx) {
@@ -112,8 +113,25 @@ const Sound = (() => {
     tone(t, base * 5.4, base * 5.4, 0.2, gain * 0.25);
   }
 
+  /* small sleigh bells */
+  function jingle(t, gain = 0.05, hits = 5) {
+    for (let i = 0; i < hits; i++) {
+      const tt = t + i * rnd(0.05, 0.09);
+      const base = rnd(2600, 3400);
+      [1, 1.47, 2.09, 2.76].forEach((m, k) => tone(tt, base * m, base * m, 0.25 - k * 0.04, gain / (k + 1)));
+      burst(tt, 0.03, 7000, 1.5, gain * 0.8);
+    }
+  }
+
+  /* soft fabric: low rustle and dull thumps */
+  function fabric(t, dur, gain = 0.3) {
+    paper(dur, { lo: 250, hi: 2200, rate: 55, gain, shape: (x) => 0.6 + 0.4 * Math.sin(x * Math.PI * 5) ** 2, t0: t });
+    for (let i = 0; i < Math.round(dur * 3); i++) tone(t + rnd(0, dur), 120, 60, 0.12, 0.12);
+  }
+
   return {
     init,
+    setKind(k) { kind = k || 'glass'; },
     get muted() { return muted; },
     setMuted(m) {
       muted = m;
@@ -160,17 +178,26 @@ const Sound = (() => {
     dive() {
       if (!ok()) return;
       const t = ctx.currentTime;
-      tone(t, 520, 140, 0.18, 0.22);
-      paper(0.35, { lo: 1200, hi: 5500, rate: 90, gain: 0.4, shape: (x) => 1 - x, t0: t + 0.03 });
-      clink(t + 0.05, 0.05);
+      if (kind === 'glass') {
+        tone(t, 520, 140, 0.18, 0.22);
+        paper(0.35, { lo: 1200, hi: 5500, rate: 90, gain: 0.4, shape: (x) => 1 - x, t0: t + 0.03 });
+        clink(t + 0.05, 0.05);
+      } else {
+        tone(t, 260, 70, 0.22, 0.32);
+        fabric(t + 0.02, 0.35, 0.4);
+        paper(0.3, { lo: 1200, hi: 5000, rate: 60, gain: 0.22, shape: (x) => 1 - x, t0: t + 0.05 });
+        if (kind === 'bells') jingle(t + 0.05, 0.05, 4);
+      }
     },
 
     /* Bubu searches in the bowl */
     rummage(dur) {
       if (!ok()) return;
       const t = ctx.currentTime;
-      paper(dur, { lo: 900, hi: 5000, rate: 85, gain: 0.26, shape: (x) => 0.6 + 0.4 * Math.sin(x * Math.PI * 6) ** 2, t0: t });
-      for (let i = 0; i < 4; i++) clink(t + rnd(0.1, dur - 0.1), rnd(0.03, 0.06));
+      paper(dur, { lo: 900, hi: 5000, rate: kind === 'glass' ? 85 : 55, gain: kind === 'glass' ? 0.26 : 0.18, shape: (x) => 0.6 + 0.4 * Math.sin(x * Math.PI * 6) ** 2, t0: t });
+      if (kind === 'glass') for (let i = 0; i < 4; i++) clink(t + rnd(0.1, dur - 0.1), rnd(0.03, 0.06));
+      else fabric(t, dur, 0.26);
+      if (kind === 'bells') for (let i = 0; i < 3; i++) jingle(t + rnd(0.1, dur - 0.4), 0.035, 3);
     },
 
     /* out of the bowl with a ticket: "pop!" */
@@ -202,6 +229,17 @@ const Sound = (() => {
       const t = ctx.currentTime + 0.02;
       [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(t + i * 0.09, f, 0.09));
       [2637, 3136].forEach((f, i) => bell(t + 0.42 + i * 0.07, f, 0.04, 0.8));
+      if (kind !== 'glass') jingle(t + 0.35, 0.03, 4);
+    },
+
+    /* the answer appears: "ta-da!" */
+    answer() {
+      if (!ok()) return;
+      const t = ctx.currentTime + 0.02;
+      tone(t, 784, 784, 0.16, 0.12, 'triangle');
+      tone(t + 0.14, 1046.5, 1046.5, 0.6, 0.13, 'triangle');
+      tone(t + 0.14, 1318.5, 1318.5, 0.6, 0.06, 'triangle');
+      bell(t + 0.3, 2093, 0.05, 0.8);
     },
 
     /* "Bravo!": a short fanfare and clapping */
@@ -252,7 +290,9 @@ const Sound = (() => {
       if (!ok()) return;
       const t = ctx.currentTime;
       paper(1.2, { lo: 1200, hi: 6000, rate: 70, gain: 0.25, t0: t + 0.1 });
-      for (let i = 0; i < 6; i++) clink(t + 0.15 + i * 0.18, 0.035);
+      if (kind === 'glass') for (let i = 0; i < 6; i++) clink(t + 0.15 + i * 0.18, 0.035);
+      else fabric(t + 0.3, 0.9, 0.25);
+      if (kind === 'bells') jingle(t + 0.6, 0.04, 6);
     },
 
     /* soft click for the teacher's buttons */
