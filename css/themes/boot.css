@@ -1,0 +1,130 @@
+/* Citește cu Bubu — theme "Cizmulița lui Moș Nicolae": the night of St Nicholas.
+   Blue wall with paper snowflakes, a big window with the moon and snow falling,
+   candles and tangerines on the shelf, walnuts and tangerines on the table. */
+
+.theme-boot .wall {
+  background:
+    radial-gradient(circle at 20px 20px, rgba(255, 255, 255, .3) 3px, transparent 4px) 0 0 / 70px 70px,
+    radial-gradient(circle at 55px 50px, rgba(255, 255, 255, .18) 2px, transparent 3px) 0 0 / 70px 70px,
+    linear-gradient(#3f70b8, #284c88);
+}
+.theme-boot .window { left: 70px; top: 150px; width: 400px; height: 310px; border-color: #f4f8ff; }
+.theme-boot .window::after {
+  /* windowsill */
+  content: '';
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  bottom: -34px;
+  height: 20px;
+  border-radius: 6px;
+  background: #f4f8ff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .15);
+}
+.theme-boot .curtain {
+  background:
+    radial-gradient(circle, rgba(120, 170, 230, .7) 5px, transparent 6px) 0 0 / 30px 30px,
+    linear-gradient(90deg, #f4f8ff, #d3e3f6 40%, #f4f8ff 60%, #d3e3f6);
+}
+
+/* paper snowflakes on the wall */
+.flake { animation: spin 40s linear infinite; filter: drop-shadow(0 5px 0 rgba(0, 20, 60, .2)); }
+
+/* ---------- shelf: candles and a bowl of tangerines ---------- */
+.candle {
+  position: absolute;
+  left: 40px;
+  bottom: 24px;
+  width: 34px;
+  height: 90px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #fff6e0, #f0d9a6);
+}
+.candle.small { left: 84px; height: 62px; }
+.flame {
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  width: 18px;
+  height: 30px;
+  margin-left: -9px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 70%, #fff7c2, #ffb52e 60%, #ff7a00);
+  box-shadow: 0 0 24px 6px rgba(255, 200, 80, .6);
+  transform-origin: 50% 100%;
+  animation: flicker .25s ease-in-out infinite alternate;
+}
+.candle.small .flame { animation-delay: -.12s; }
+@keyframes flicker { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(.9, 1.12) rotate(3deg); } }
+.fruit-bowl { position: absolute; left: 160px; bottom: 24px; width: 150px; height: 90px; }
+.fruit-bowl::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  border-radius: 0 0 75px 75px;
+  background: linear-gradient(#e7f3ff, #b9d8f5);
+  box-shadow: inset 0 6px 0 rgba(255, 255, 255, .7);
+}
+.fruit-bowl .t1 { left: 14px; bottom: 26px; }
+.fruit-bowl .t2 { left: 54px; bottom: 36px; }
+.fruit-bowl .t3 { left: 92px; bottom: 26px; }
+
+/* tangerines and walnuts */
+.theme-boot .tang {
+  position: absolute;
+  width: 46px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffc36b, #ff8a00 60%, #dc6a00);
+}
+.theme-boot .tang::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: -6px;
+  width: 16px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3fa34d;
+  transform: rotate(-25deg);
+}
+.theme-boot .nut {
+  position: absolute;
+  width: 34px;
+  height: 38px;
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 35% 30%, #d39c62, #8a5a2b);
+}
+.theme-boot .nut::after { content: ''; position: absolute; left: 16px; top: 3px; bottom: 3px; width: 2px; background: rgba(60, 30, 10, .5); }
+.table-deco .t1 { left: 4px; bottom: 0; }
+.table-deco .t2 { left: 48px; bottom: 0; }
+.table-deco .n1 { left: 96px; bottom: 0; }
+.table-deco .n2 { left: 130px; bottom: 0; transform: rotate(30deg); }
+.table-deco .n3 { left: 30px; bottom: 34px; transform: rotate(-20deg); }
+.table-deco .cane {
+  left: 150px;
+  bottom: 0;
+  width: 14px;
+  height: 100px;
+  border-radius: 7px;
+  background: repeating-linear-gradient(45deg, #e53935 0 8px, #fff 8px 16px);
+  transform: rotate(-14deg);
+  transform-origin: 50% 100%;
+}
+.table-deco .cane::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -26px;
+  width: 40px;
+  height: 40px;
+  border: 14px solid #e53935;
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  box-sizing: border-box;
+  transform: rotate(-45deg);
+}
