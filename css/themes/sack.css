@@ -1,0 +1,92 @@
+/* Citește cu Bubu — theme "Sacul lui Moș Crăciun": a Christmas living room.
+   Red wallpaper with golden dots, a big decorated tree instead of the window,
+   lights on the garland, gifts on the shelf and on the table. */
+
+.theme-sack .wall {
+  background:
+    radial-gradient(circle at 40px 40px, rgba(255, 214, 90, .3) 4px, transparent 5px) 0 0 / 80px 80px,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 40px, transparent 40px 80px),
+    linear-gradient(#b3343f, #8a1f2c);
+}
+.theme-sack .empty-text { text-shadow: 0 3px 0 rgba(80, 0, 10, .7), 0 0 18px rgba(80, 0, 10, .6); }
+
+/* ---------- the Christmas tree (stands behind the table) ---------- */
+.xmas-tree { left: 50px; top: 150px; width: 420px; height: 550px; }
+.xmas-tree > * { position: absolute; }
+.xmas-tree .layer {
+  background: linear-gradient(90deg, #1b6e37, #2fa356 50%, #1b6e37);
+  clip-path: polygon(50% 0, 100% 90%, 85% 100%, 70% 93%, 50% 100%, 30% 93%, 15% 100%, 0 90%);
+}
+.xmas-tree .l1 { left: 120px; top: 20px; width: 180px; height: 170px; }
+.xmas-tree .l2 { left: 80px; top: 115px; width: 260px; height: 190px; }
+.xmas-tree .l3 { left: 40px; top: 225px; width: 340px; height: 210px; }
+.xmas-tree .l4 { left: 0; top: 345px; width: 420px; height: 205px; }
+.xmas-tree .swag {
+  height: 44px;
+  border-bottom: 8px dotted #ffd23f;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.xmas-tree .s1 { left: 140px; top: 112px; width: 150px; transform: rotate(8deg); }
+.xmas-tree .s2 { left: 95px; top: 248px; width: 240px; transform: rotate(-6deg); }
+.xmas-tree .s3 { left: 50px; top: 392px; width: 320px; transform: rotate(5deg); }
+.xmas-tree .ball {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 3px, var(--b) 5px, color-mix(in srgb, var(--b) 70%, #000) 100%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, .25);
+  animation: shine 2.4s ease-in-out infinite alternate;
+}
+.xmas-tree .ball:nth-of-type(2n) { animation-delay: -1.2s; }
+.xmas-tree .tree-star {
+  left: 172px;
+  top: -44px;
+  width: 76px;
+  height: 76px;
+  background: linear-gradient(#ffe680, #ffb400);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: starPulse 1.8s ease-in-out infinite;
+}
+@keyframes shine { from { filter: brightness(.85); } to { filter: brightness(1.25); } }
+@keyframes starPulse { 50% { transform: scale(1.12) rotate(6deg); filter: brightness(1.2); } }
+
+/* ---------- gifts ---------- */
+.theme-sack .gift {
+  position: absolute;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 42%, var(--r, #ffd23f) 42% 58%, transparent 58%),
+    linear-gradient(transparent 40%, var(--r, #ffd23f) 40% 56%, transparent 56%),
+    var(--g);
+  box-shadow: inset -8px -6px 0 rgba(0, 0, 0, .12);
+}
+.theme-sack .gift::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  width: 36px;
+  height: 18px;
+  margin-left: -18px;
+  border: 6px solid var(--r, #ffd23f);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border-bottom: 0;
+}
+.mini-tree { position: absolute; left: 30px; bottom: 24px; width: 120px; height: 150px; }
+.mini-tree > * { position: absolute; }
+.mini-tree i { left: 50%; background: #2fa356; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.mini-tree .t1 { bottom: 14px; width: 110px; height: 70px; margin-left: -55px; }
+.mini-tree .t2 { bottom: 52px; width: 86px; height: 60px; margin-left: -43px; }
+.mini-tree .t3 { bottom: 88px; width: 60px; height: 50px; margin-left: -30px; }
+.mini-tree u { left: 52px; bottom: 0; width: 16px; height: 16px; background: #8a5a2b; }
+.mini-tree .top-star { left: 46px; bottom: 128px; width: 28px; height: 28px; background: #ffd23f; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.mini-tree .ball { width: 12px; height: 12px; border-radius: 50%; }
+.mini-tree .b1 { left: 40px; bottom: 30px; background: #ff4d6d; }
+.mini-tree .b2 { left: 70px; bottom: 48px; background: #ffd23f; }
+.mini-tree .b3 { left: 50px; bottom: 76px; background: #4db8ff; }
+.mini-tree .b4 { left: 66px; bottom: 104px; background: #ff4d6d; }
+.deco-sack .g1 { left: 180px; bottom: 24px; width: 76px; height: 62px; --g: #4db8ff; }
+.deco-sack .g2 { left: 264px; bottom: 24px; width: 60px; height: 46px; --g: #9b6bd6; --r: #fff; }
+.deco-sack .g3 { left: 194px; bottom: 102px; width: 48px; height: 36px; --g: #ffd23f; --r: #e53935; }
+.table-deco .gift.big { left: 6px; bottom: 0; width: 104px; height: 88px; --g: #2e9d57; --r: #ff4d4d; }
+.table-deco .gift.small { left: 104px; bottom: 0; width: 72px; height: 58px; --g: #ffd23f; --r: #e53935; }
