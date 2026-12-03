@@ -686,6 +686,7 @@ const Game = (() => {
     jiggleTickets(500);
     readCount = 0;
     setBadge(0);
+    if (happyRunning) await waitFor(() => !happyRunning);
     await hop(HOME.x, HOME.y, { h: 90, dur: 420, pitch: 1.2 });
     drawBtn.classList.remove('away');
     state = 'idle';
