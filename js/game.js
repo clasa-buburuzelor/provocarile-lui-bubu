@@ -287,7 +287,7 @@ const Game = (() => {
   function addToBasket(color) {
     const n = basketPile.children.length;
     if (n >= 16) basketPile.firstElementChild.remove();
-    const t = ticketEl(color, rnd(10, 170), 70 - Math.min(n, 12) * 4 + rnd(-6, 6), rnd(-50, 50));
+    const t = ticketEl(color, rnd(6, 160), 52 - Math.min(n, 12) * 3 + rnd(-6, 6), rnd(-50, 50));
     basketPile.appendChild(t);
     anim(t, [{ transform: t.style.transform + ' translateY(-90px) scale(1.5)', opacity: 0 }, { transform: t.style.transform, opacity: 1 }], 320, 'cubic-bezier(.3,1.5,.5,1)');
   }
