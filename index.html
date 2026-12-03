@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Citește cu Bubu</title>
+  <meta name="description" content="Joc de citit pentru clasa pregătitoare: Bubu scoate din bol un bilețel, îl desface, iar copiii citesc cuvântul sau propoziția scrisă pe el.">
+  <meta name="theme-color" content="#fff4dc">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="preload" href="assets/bubu.webp" as="image" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&family=Playwrite+RO:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1 class="sr-only">Citește cu Bubu</h1>
+
+  <!-- ===== Decor that fills the whole screen (outside the 1600×900 stage) ===== -->
+  <div class="wall" aria-hidden="true"></div>
+  <div class="table" id="table" aria-hidden="true"></div>
+
+  <!-- ===== The stage: 1600×900, scaled to the screen (js/game.js → layout) ===== -->
+  <main class="stage" id="stage">
+
+    <!-- Garland with the name of the game -->
+    <div class="garland" id="garland" aria-hidden="true"></div>
+
+    <!-- Window with the sun and clouds -->
+    <div class="window" aria-hidden="true">
+      <div class="sky">
+        <div class="sun"><div class="sun-rays"></div><div class="sun-face"></div></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="hill h1"></div>
+        <div class="hill h2"></div>
+        <div class="tree"><span></span></div>
+      </div>
+      <div class="window-cross"></div>
+      <div class="curtain left"></div>
+      <div class="curtain right"></div>
+    </div>
+
+    <!-- Shelf with books -->
+    <div class="shelf" aria-hidden="true">
+      <div class="books">
+        <span style="--h:118px;--c:#e85d75"></span>
+        <span style="--h:100px;--c:#4aa3df"></span>
+        <span style="--h:128px;--c:#f6b93b"></span>
+        <span style="--h:92px;--c:#6ab04c"></span>
+        <span class="lean" style="--h:112px;--c:#9b6bd6"></span>
+      </div>
+      <div class="plant"><div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div><div class="leaf l4"></div></div>
+      <div class="pot"></div>
+      <div class="abc"><span>A</span><span>B</span><span>C</span></div>
+      <div class="plank"></div>
+    </div>
+
+    <!-- Basket with the tickets already read + the star counter -->
+    <div class="basket-wrap" id="basketWrap" aria-hidden="true">
+      <div class="badge" id="badge"><span class="badge-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.95 6.05 6.65.85-4.9 4.6 1.25 6.6L12 17.3l-5.95 3.2 1.25-6.6-4.9-4.6 6.65-.85z" stroke-linejoin="round"/></svg></span><span id="badgeNum">0</span></div>
+      <div class="basket-pile" id="basketPile"></div>
+      <svg class="basket" viewBox="0 0 280 150">
+        <defs>
+          <linearGradient id="wicker" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e3a95c"/>
+            <stop offset="1" stop-color="#b9783a"/>
+          </linearGradient>
+        </defs>
+        <path d="M10,22 L270,22 L246,140 Q140,152 34,140 Z" fill="url(#wicker)" stroke="#8a5424" stroke-width="5" stroke-linejoin="round"/>
+        <g stroke="#9c642e" stroke-width="4" opacity=".55" fill="none">
+          <path d="M18,52 Q140,62 262,52"/><path d="M24,82 Q140,92 256,82"/><path d="M30,112 Q140,122 250,112"/>
+        </g>
+        <g stroke="#f3c584" stroke-width="3" opacity=".6">
+          <path d="M60,26 L66,140"/><path d="M100,26 L103,145"/><path d="M140,26 L140,146"/><path d="M180,26 L177,145"/><path d="M220,26 L214,140"/>
+        </g>
+        <rect x="2" y="10" width="276" height="22" rx="11" fill="#c98642" stroke="#8a5424" stroke-width="5"/>
+      </svg>
+    </div>
+
+    <!-- The bowl with tickets. Layers, back to front:
+         glass back · tickets behind Bubu · Bubu · tickets in front of Bubu · glass front -->
+    <div class="bowl-shadow" aria-hidden="true"></div>
+    <div class="bowl-group" id="bowlGroup">
+      <svg class="bowl-svg back" viewBox="0 0 560 460" aria-hidden="true">
+        <defs>
+          <linearGradient id="glassBack" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#bfe6ff" stop-opacity=".75"/>
+            <stop offset=".5" stop-color="#e6f6ff" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#bfe6ff" stop-opacity=".75"/>
+          </linearGradient>
+        </defs>
+        <path d="M70,60 C10,120 -10,300 110,420 L450,420 C570,300 550,120 490,60 Z" fill="url(#glassBack)"/>
+        <ellipse cx="280" cy="60" rx="210" ry="36" fill="#a9d6f2" fill-opacity=".55" stroke="#ffffff" stroke-opacity=".85" stroke-width="7"/>
+      </svg>
+      <div class="pile back" id="pileBack" aria-hidden="true"></div>
+      <div class="bubu-layer" id="bubuLayer">
+        <div class="bubu" id="bubu">
+          <div class="bubu-body" id="bubuBody">
+            <img src="assets/bubu.webp" alt="Bubu, buburuza" draggable="false">
+            <div class="ticket held" id="heldTicket" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="pile front" id="pileFront" aria-hidden="true"></div>
+      <svg class="bowl-svg front" viewBox="0 0 560 460" aria-hidden="true">
+        <defs>
+          <linearGradient id="glassFront" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#d6f0ff" stop-opacity=".45"/>
+            <stop offset=".35" stop-color="#ffffff" stop-opacity=".08"/>
+            <stop offset=".7" stop-color="#ffffff" stop-opacity=".05"/>
+            <stop offset="1" stop-color="#cbe9fb" stop-opacity=".5"/>
+          </linearGradient>
+          <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff7c98"/>
+            <stop offset="1" stop-color="#e5466b"/>
+          </linearGradient>
+        </defs>
+        <!-- foot -->
+        <ellipse cx="280" cy="428" rx="168" ry="26" fill="#d9f1ff" fill-opacity=".8" stroke="#ffffff" stroke-width="5"/>
+        <ellipse cx="280" cy="420" rx="170" ry="16" fill="#bfe3f8" fill-opacity=".6"/>
+        <!-- body -->
+        <path d="M70,60 C10,120 -10,300 110,420 L450,420 C570,300 550,120 490,60" fill="url(#glassFront)" stroke="#7fb8dc" stroke-opacity=".55" stroke-width="9"/>
+        <path d="M70,60 C10,120 -10,300 110,420 L450,420 C570,300 550,120 490,60" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="4"/>
+        <!-- shine -->
+        <path d="M78,140 C52,200 58,290 120,368" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="16" stroke-linecap="round"/>
+        <path d="M100,108 L92,122" stroke="#ffffff" stroke-opacity=".8" stroke-width="12" stroke-linecap="round"/>
+        <path d="M486,170 C500,230 492,280 466,330" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="9" stroke-linecap="round"/>
+        <!-- front of the rim -->
+        <path d="M70,60 A210,36 0 0 0 490,60" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+        <path d="M80,66 A205,32 0 0 0 480,66" fill="none" stroke="#9fd3f1" stroke-opacity=".7" stroke-width="3"/>
+        <!-- ribbon with a bow -->
+        <path d="M46,112 Q280,168 514,112 L518,134 Q280,192 42,134 Z" fill="url(#ribbon)" stroke="#c7355a" stroke-width="2"/>
+        <g transform="translate(280,150)">
+          <path d="M0,0 C-30,-40 -84,-30 -70,4 C-60,30 -24,18 0,0 Z" fill="#ff7c98" stroke="#c7355a" stroke-width="3"/>
+          <path d="M0,0 C30,-40 84,-30 70,4 C60,30 24,18 0,0 Z" fill="#ff7c98" stroke="#c7355a" stroke-width="3"/>
+          <path d="M-6,8 L-34,62 L-16,56 L-8,72 L4,14 Z" fill="#ff6a8b" stroke="#c7355a" stroke-width="3"/>
+          <path d="M6,8 L34,62 L16,56 L8,72 L-4,14 Z" fill="#ff6a8b" stroke="#c7355a" stroke-width="3"/>
+          <circle r="15" fill="#e5466b" stroke="#c7355a" stroke-width="3"/>
+          <circle cx="-5" cy="-5" r="4" fill="#fff" opacity=".6"/>
+        </g>
+      </svg>
+      <!-- how many tickets are left in the bowl -->
+      <div class="tag" id="tag" aria-live="polite"><span class="tag-icon"></span><span id="tagNum">0</span></div>
+    </div>
+
+    <!-- The big button the children press -->
+    <button class="draw-btn" id="drawBtn" type="button">
+      <img class="draw-icon" src="assets/bubu.webp" alt="">
+      <span class="draw-text">Alege un bilețel!</span>
+    </button>
+
+    <!-- Message when the bowl is empty -->
+    <div class="empty-msg" id="emptyMsg" hidden>
+      <p class="empty-text">Ați citit toate bilețelele!</p>
+      <button class="refill-btn" id="refillBtn" type="button">Punem bilețelele înapoi</button>
+    </div>
+
+    <!-- Dim veil behind the opened ticket -->
+    <div class="veil" id="veil"></div>
+
+    <!-- The ticket that flies out and unfolds (4 quarters, folded in two, then in two again) -->
+    <div class="paper-fly" id="paperFly" hidden>
+      <div class="paper" id="paper">
+        <div class="half bottom">
+          <div class="q bl"><div class="face front"></div><div class="face back"></div></div>
+          <div class="wrap br" id="flapBR"><div class="q br"><div class="face front"></div><div class="face back"></div></div></div>
+        </div>
+        <div class="half top" id="flapTop">
+          <div class="q tl"><div class="face front"></div><div class="face back"></div></div>
+          <div class="wrap tr" id="flapTR"><div class="q tr"><div class="face front"></div><div class="face back"></div></div></div>
+        </div>
+      </div>
+      <div class="creases" id="creases"></div>
+      <div class="stamp" id="stamp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.95 6.05 6.65.85-4.9 4.6 1.25 6.6L12 17.3l-5.95 3.2 1.25-6.6-4.9-4.6 6.65-.85z" stroke-linejoin="round"/></svg></div>
+    </div>
+
+    <!-- Buttons next to the opened ticket (for the teacher) -->
+    <button class="side-btn bravo" id="bravoBtn" type="button" hidden>
+      <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.95 6.05 6.65.85-4.9 4.6 1.25 6.6L12 17.3l-5.95 3.2 1.25-6.6-4.9-4.6 6.65-.85z" stroke-linejoin="round"/></svg></span><span class="side-label">Bravo!</span>
+    </button>
+    <button class="side-btn next" id="nextBtn" type="button" hidden>
+      <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" stroke-linejoin="round"/></svg></span><span class="side-label">Alt bilețel</span>
+    </button>
+  </main>
+
+  <!-- Confetti and sparkles -->
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <!-- ===== Buttons always on screen ===== -->
+  <nav class="hud" id="hud" aria-label="Comenzi" hidden>
+    <button class="hud-btn" id="btnSetup" type="button" title="Lista de bilețele" aria-label="Lista de bilețele"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.5zM13.5 7l3 3"/></svg></button>
+    <button class="hud-btn" id="btnSound" type="button" title="Sunet" aria-label="Sunet"></button>
+    <button class="hud-btn" id="btnFullscreen" type="button" title="Ecran mare" aria-label="Ecran mare"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </nav>
+
+  <!-- ===== Teacher screen: the list of words / sentences ===== -->
+  <section class="setup" id="setup" aria-labelledby="setupTitle">
+    <div class="setup-card">
+      <header class="setup-head">
+        <img class="setup-bubu" src="assets/bubu.webp" alt="">
+        <div>
+          <h2 class="setup-title" id="setupTitle">Citește cu Bubu</h2>
+          <p class="setup-sub">Scrieți câte un <b>cuvânt</b> sau o <b>propoziție</b> pe fiecare rând. Fiecare rând devine un bilețel în bolul lui Bubu.</p>
+        </div>
+      </header>
+
+      <div class="setup-body">
+        <div class="list-col">
+          <textarea id="list" spellcheck="false" aria-label="Lista de cuvinte și propoziții, câte una pe rând" placeholder="mama&#10;tata&#10;Ana are mere."></textarea>
+          <div class="list-tools">
+            <span class="count" id="count">0 bilețele</span>
+            <span class="tools-right">
+              <button class="chip" type="button" data-example="words">Exemplu: cuvinte</button>
+              <button class="chip" type="button" data-example="sentences">Exemplu: propoziții</button>
+              <button class="chip ghost" type="button" id="clearList">Șterge tot</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="opt-col">
+          <fieldset class="opt">
+            <legend>Literele</legend>
+            <label><input type="radio" name="case" value="asis" checked> Cum le-am scris</label>
+            <label><input type="radio" name="case" value="upper"> TOATE MARI</label>
+            <label><input type="radio" name="case" value="lower"> toate mici</label>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Scrisul</legend>
+            <label><input type="radio" name="font" value="print" checked> <span class="f-print">de tipar</span></label>
+            <label><input type="radio" name="font" value="hand"> <span class="f-hand">de mână</span></label>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Bilețelul citit</legend>
+            <label><input type="checkbox" id="noRepeat" checked> nu se mai pune înapoi în bol</label>
+          </fieldset>
+          <button class="chip ghost link-btn" type="button" id="copyLink" title="Linkul păstrează lista, ca să o deschideți pe alt calculator (de exemplu, pe cel de la tabla inteligentă)">Copiază linkul cu lista</button>
+        </div>
+      </div>
+
+      <footer class="setup-foot">
+        <p class="setup-msg" id="setupMsg" role="status"></p>
+        <button class="start-btn" id="startBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" stroke-linejoin="round"/></svg> Începe jocul</button>
+      </footer>
+    </div>
+  </section>
+
+  <noscript><p class="noscript">Pentru acest joc trebuie activat JavaScript în browser.</p></noscript>
+
+  <script src="js/sound.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/setup.js"></script>
+</body>
+</html>
