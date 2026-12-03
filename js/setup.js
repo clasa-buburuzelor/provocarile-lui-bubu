@@ -1,6 +1,7 @@
-/* Citește cu Bubu — the teacher's screen: the list of words / sentences and the options.
-   Everything is kept in localStorage, so the list is there next time.
-   "Copiază linkul" puts the list in the address (#…), to open it on another computer. */
+/* Citește cu Bubu — the teacher's screen: the list of tickets, the theme and the options.
+   Everything on the tickets is written by the teacher. It is kept in localStorage,
+   so it is there next time; "Copiază linkul" puts it in the address (#…),
+   to open it on another computer. */
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -9,46 +10,79 @@
   const count = $('count');
   const msg = $('setupMsg');
   const hud = $('hud');
+  const labelInput = $('label');
   const KEY = 'citeste-cu-bubu:settings';
 
-  const EXAMPLES = {
-    words: ['mama', 'tata', 'Ana', 'mere', 'casa', 'Bubu', 'soare', 'nor', 'lup', 'mac', 'oală', 'minge', 'rață', 'pisica', 'lună', 'pom'],
-    sentences: [
-      'Ana are mere.',
-      'Mama are mac.',
-      'Bubu e o buburuză.',
-      'Tata are o casă.',
-      'Soarele e sus.',
-      'Eu am o minge.',
-      'Pisica bea lapte.',
-      'Rața e în lac.',
-      'Bubu citește.',
-      'Ema are un ou.',
-    ],
-  };
+  const state = { theme: Themes.list[0].id, font: 'print', letterCase: 'asis' };
+
+  /* ----- theme buttons, one for every file in js/themes/ ----- */
+  const themesBox = $('themes');
+  Themes.list.forEach((t) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'theme-btn';
+    b.dataset.theme = t.id;
+    b.setAttribute('role', 'radio');
+    b.innerHTML = `${t.icon}<span>${t.name}</span>`;
+    b.addEventListener('click', () => {
+      state.theme = t.id;
+      show();
+      save();
+      Game.setTheme(t.id);
+    });
+    themesBox.appendChild(b);
+  });
+
+  /* ----- segmented buttons (font, letter case) ----- */
+  document.querySelectorAll('.seg').forEach((seg) => {
+    seg.querySelectorAll('button').forEach((b) =>
+      b.addEventListener('click', () => {
+        state[seg.dataset.name] = b.dataset.value;
+        show();
+        save();
+      })
+    );
+  });
+
+  function show() {
+    themesBox.querySelectorAll('.theme-btn').forEach((b) => {
+      const on = b.dataset.theme === state.theme;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on);
+    });
+    document.querySelectorAll('.seg').forEach((seg) => {
+      seg.querySelectorAll('button').forEach((b) => {
+        const on = state[seg.dataset.name] === b.dataset.value;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on);
+      });
+    });
+  }
 
   function lines() {
     return list.value
       .split('\n')
-      .map((l) => l.trim().replace(/\s+/g, ' '))
-      .filter(Boolean);
+      .map((l) => l.trim().replace(/[ \t]+/g, ' '))
+      .filter((l) => l && l !== '|');
   }
 
   function settings() {
     return {
       list: list.value,
-      letterCase: document.querySelector('input[name="case"]:checked').value,
-      font: document.querySelector('input[name="font"]:checked').value,
+      label: labelInput.value,
+      theme: state.theme,
+      font: state.font,
+      letterCase: state.letterCase,
       noRepeat: $('noRepeat').checked,
     };
   }
 
   function apply(s) {
     if (typeof s.list === 'string') list.value = s.list;
-    const c = document.querySelector(`input[name="case"][value="${s.letterCase}"]`);
-    if (c) c.checked = true;
-    const f = document.querySelector(`input[name="font"][value="${s.font}"]`);
-    if (f) f.checked = true;
+    if (typeof s.label === 'string') labelInput.value = s.label;
+    if (Themes.list.some((t) => t.id === s.theme)) state.theme = s.theme;
+    if (s.font === 'print' || s.font === 'hand') state.font = s.font;
+    if (['asis', 'upper', 'lower'].includes(s.letterCase)) state.letterCase = s.letterCase;
     if (typeof s.noRepeat === 'boolean') $('noRepeat').checked = s.noRepeat;
   }
 
@@ -82,7 +116,7 @@
   if (m) {
     try {
       const s = decode(m[1]);
-      apply({ list: (s.l || []).join('\n'), letterCase: s.c, font: s.f, noRepeat: s.r !== 0 });
+      apply({ list: (s.l || []).join('\n'), label: s.e || '', theme: s.t, letterCase: s.c, font: s.f, noRepeat: s.r !== 0 });
       loaded = true;
     } catch (e) { /* bad link: ignore */ }
   }
@@ -90,22 +124,18 @@
     try {
       const s = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (s) apply(s);
-      else list.value = EXAMPLES.words.join('\n');
-    } catch (e) {
-      list.value = EXAMPLES.words.join('\n');
-    }
+    } catch (e) { /* nothing saved */ }
   }
+  list.placeholder = 'Câte un bilețel pe rând…\nRăspunsul, dacă vreți, după bara |';
+  show();
   update();
+  Game.setTheme(state.theme);
 
   list.addEventListener('input', update);
-  document.querySelectorAll('.opt input').forEach((i) => i.addEventListener('change', save));
-  document.querySelectorAll('[data-example]').forEach((b) =>
-    b.addEventListener('click', () => {
-      list.value = EXAMPLES[b.dataset.example].join('\n');
-      update();
-    })
-  );
+  labelInput.addEventListener('input', save);
+  $('noRepeat').addEventListener('change', save);
   $('clearList').addEventListener('click', () => {
+    if (list.value.trim() && !confirm('Ștergeți toată lista?')) return;
     list.value = '';
     update();
     list.focus();
@@ -113,15 +143,14 @@
 
   $('copyLink').addEventListener('click', async () => {
     const s = settings();
-    const code = encode({ l: lines(), c: s.letterCase, f: s.font, r: s.noRepeat ? 1 : 0 });
+    const code = encode({ l: lines(), e: s.label, t: s.theme, c: s.letterCase, f: s.font, r: s.noRepeat ? 1 : 0 });
     const url = location.href.split('#')[0] + '#lista=' + code;
     history.replaceState(null, '', '#lista=' + code);
+    msg.style.color = '#1d8a4e';
     try {
       await navigator.clipboard.writeText(url);
-      msg.style.color = '#1d8a4e';
       msg.textContent = 'Linkul a fost copiat. Deschideți-l pe calculatorul de la tablă.';
     } catch (e) {
-      msg.style.color = '#1d8a4e';
       msg.textContent = 'Linkul cu lista este acum în bara de adrese: copiați-l de acolo.';
     }
   });
@@ -131,7 +160,7 @@
     const items = lines();
     if (!items.length) {
       msg.style.color = '';
-      msg.textContent = 'Scrieți cel puțin un cuvânt sau o propoziție.';
+      msg.textContent = 'Scrieți cel puțin un bilețel.';
       list.focus();
       return;
     }
@@ -151,7 +180,7 @@
         ]).catch(() => {})
       : Promise.resolve();
     Promise.race([fontReady, new Promise((r) => setTimeout(r, 1500))]).then(() =>
-      Game.start(items, { letterCase: s.letterCase, font: s.font, noRepeat: s.noRepeat })
+      Game.start(items, { theme: s.theme, label: s.label, letterCase: s.letterCase, font: s.font, noRepeat: s.noRepeat })
     );
   }
   $('startBtn').addEventListener('click', start);

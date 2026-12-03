@@ -1,0 +1,35 @@
+/* Citește cu Bubu — theme "Bolul": a sunny classroom.
+   The wall, the window (day) and the curtains are the defaults in css/style.css;
+   here: what stands on the shelf (books, ABC blocks, a plant). */
+
+.books { position: absolute; left: 20px; bottom: 24px; display: flex; align-items: flex-end; gap: 4px; }
+.books span {
+  width: 30px; height: var(--h); border-radius: 5px 5px 2px 2px;
+  background:
+    linear-gradient(transparent 18%, rgba(255, 255, 255, .6) 18% 23%, transparent 23% 76%, rgba(255, 255, 255, .6) 76% 81%, transparent 81%),
+    var(--c);
+  box-shadow: inset -5px 0 0 rgba(0, 0, 0, .12);
+}
+.books span.lean { transform: rotate(14deg); transform-origin: 0 100%; margin-left: 6px; }
+.pot {
+  position: absolute; left: 238px; bottom: 24px; width: 64px; height: 58px;
+  background: linear-gradient(#ff8a5c, #e5603a);
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+}
+.leaf {
+  position: absolute; width: 34px; height: 60px; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  background: #58b85a; bottom: 70px; transform-origin: 50% 100%;
+}
+.plant .leaf { left: 253px; }
+.plant .leaf.l1 { transform: rotate(-38deg); background: #4ea84f; }
+.plant .leaf.l2 { transform: rotate(-10deg); height: 74px; }
+.plant .leaf.l3 { transform: rotate(18deg); background: #4ea84f; height: 66px; }
+.plant .leaf.l4 { transform: rotate(44deg); }
+.abc { position: absolute; left: 196px; bottom: 24px; display: flex; flex-direction: column-reverse; }
+.abc span {
+  width: 38px; height: 38px; border-radius: 6px; display: grid; place-items: center;
+  font: 800 26px/1 var(--ui); color: #fff; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .15);
+}
+.abc span:nth-child(1) { background: #e85d75; }
+.abc span:nth-child(2) { background: #4aa3df; transform: rotate(-8deg) translateX(-4px); }
+.abc span:nth-child(3) { background: #f6b93b; transform: rotate(6deg); }
